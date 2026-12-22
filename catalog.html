@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог недвижимости — LERVIXHOME</title>
+  <meta name="description" content="Каталог премиальной недвижимости LERVIXHOME: квартиры, апартаменты и дома в Москве, Московской области и Санкт-Петербурге. Фильтры по типу, городу, цене и количеству комнат.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ======= Шапка сайта ======= -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="LERVIXHOME — на главную">
+        <img class="logo__img" src="images/logo.png" alt="LERVIXHOME — агентство недвижимости" width="373" height="76">
+      </a>
+      <nav class="nav" id="nav" aria-label="Главное меню">
+        <a href="catalog.html" class="nav__link active">Каталог</a>
+        <a href="about.html" class="nav__link">О компании</a>
+        <a href="services.html" class="nav__link">Услуги</a>
+        <a href="contacts.html" class="nav__link">Контакты</a>
+      </nav>
+      <a href="tel:+74951234567" class="header__phone">+7 (495) 123-45-67</a>
+      <button class="btn btn--beige header__btn" type="button" data-modal-open>Оставить заявку</button>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======= Заголовок страницы ======= -->
+    <section class="page-head">
+      <div class="container">
+        <h1>Каталог недвижимости</h1>
+        <p>Квартиры, апартаменты и дома в Москве, Московской области и Санкт-Петербурге.
+           Используйте фильтры, чтобы быстро подобрать подходящий вариант.</p>
+      </div>
+    </section>
+
+    <!-- ======= Каталог с фильтрами ======= -->
+    <section class="section" style="padding-top: 0;" aria-label="Список объектов">
+      <div class="container">
+        <div class="filters">
+          <div class="filters__chips" role="group" aria-label="Тип недвижимости">
+            <button class="chip is-active" type="button" data-type="all">Все</button>
+            <button class="chip" type="button" data-type="flat">Квартиры</button>
+            <button class="chip" type="button" data-type="apart">Апартаменты</button>
+            <button class="chip" type="button" data-type="house">Дома</button>
+          </div>
+          <div class="filters__row">
+            <div class="filters__field">
+              <label for="filterCity">Город</label>
+              <div class="field">
+                <select id="filterCity">
+                  <option value="any">Любой город</option>
+                  <option value="msk">Москва</option>
+                  <option value="mo">Московская область</option>
+                  <option value="spb">Санкт-Петербург</option>
+                </select>
+              </div>
+            </div>
+            <div class="filters__field">
+              <label for="filterRooms">Комнат</label>
+              <div class="field">
+                <select id="filterRooms">
+                  <option value="any">Любое количество</option>
+                  <option value="1">1 комната</option>
+                  <option value="2">2 комнаты</option>
+                  <option value="3">3 комнаты</option>
+                  <option value="4">4 и больше</option>
+                </select>
+              </div>
+            </div>
+            <div class="filters__field">
+              <label for="priceMin">Цена от, ₽</label>
+              <div class="field">
+                <input type="number" id="priceMin" min="0" step="1000000" placeholder="0">
+              </div>
+            </div>
+            <div class="filters__field">
+              <label for="priceMax">Цена до, ₽</label>
+              <div class="field">
+                <input type="number" id="priceMax" min="0" step="1000000" placeholder="Любая">
+              </div>
+            </div>
+            <div class="filters__field">
+              <label for="filterSort">Сортировка</label>
+              <div class="field">
+                <select id="filterSort">
+                  <option value="default">По умолчанию</option>
+                  <option value="price-asc">Сначала дешевле</option>
+                  <option value="price-desc">Сначала дороже</option>
+                  <option value="area-desc">По площади</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="filters__meta">
+            <span class="filters__counter" id="filterCounter" aria-live="polite">Найдено объектов: 12</span>
+            <button class="filters__reset" type="button" id="filterReset">Сбросить фильтры</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="catalogGrid">
+          <noscript>Для отображения каталога включите поддержку JavaScript в браузере.</noscript>
+        </div>
+
+        <div class="empty" id="catalogEmpty" hidden>
+          <h3>По вашему запросу ничего не найдено</h3>
+          <p>Попробуйте изменить параметры поиска или оставьте заявку — подберём объект индивидуально.</p>
+          <button class="btn btn--navy" type="button" id="emptyReset">Сбросить фильтры</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Не нашли подходящий объект ======= -->
+    <section class="section section--beige" aria-label="Индивидуальный подбор">
+      <div class="container">
+        <div class="find">
+          <div class="find__img">
+            <img src="images/catalog-form.jpg" alt="Светлая гостиная премиальной квартиры">
+          </div>
+          <div>
+            <h2>Не нашли подходящий объект?</h2>
+            <p class="find__text">Оставьте заявку, и наши специалисты подберём недвижимость
+               по индивидуальным параметрам — даже если её пока нет в каталоге.</p>
+            <ul class="find__list">
+              <li>
+                <span class="find__check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+                Подбор вариантов в течение 24 часов
+              </li>
+              <li>
+                <span class="find__check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+                Юридическая проверка каждого объекта
+              </li>
+              <li>
+                <span class="find__check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+                Показы в удобное для вас время
+              </li>
+            </ul>
+            <div data-form-container>
+              <form class="find__form" data-validate novalidate>
+                <div class="field">
+                  <label for="fName">Ваше имя</label>
+                  <input id="fName" name="name" type="text" placeholder="Иван Иванов" data-field="name">
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="fPhone">Телефон</label>
+                  <input id="fPhone" name="phone" type="tel" placeholder="+7 (999) 123-45-67" data-field="phone">
+                  <span class="field__error"></span>
+                </div>
+                <button class="btn btn--navy" type="submit">Подобрать объект</button>
+              </form>
+              <div class="form-success form-success--inline" data-inline-success hidden style="margin-top: 20px;">
+                <div class="form-success__icon">
+                  <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h3>Заявка принята!</h3>
+                <p>Мы свяжемся с вами в течение 15 минут и подберём варианты.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======= Подвал ======= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__col">
+        <a href="index.html" class="logo" aria-label="LERVIXHOME — на главную">
+          <img class="logo__img" src="images/logo-light.png" alt="LERVIXHOME — агентство недвижимости" width="373" height="76">
+        </a>
+        <p class="footer__about">Агентство премиальной недвижимости. Подбираем лучшие объекты и сопровождаем сделки любой сложности в Москве и Санкт-Петербурге.</p>
+        <div class="footer__social">
+          <a href="https://t.me/lervixhome" target="_blank" rel="noopener" aria-label="Наш Telegram">
+            <svg viewBox="0 0 24 24"><path d="M21.9 4.6c.3-1.2-.9-2.2-2-1.7L2.7 9.6c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.4c.3 1 1.6 1.3 2.3.5l2.4-2.5 4.5 3.3c.9.7 2.2.2 2.4-.9l3.4-14.8zM8.2 13.4l9.1-5.7c.4-.3.8.3.5.6l-7.4 6.9-.3 3-1.9-4.8z"/></svg>
+          </a>
+          <a href="https://vk.com/lervixhome" target="_blank" rel="noopener" aria-label="Наша группа ВКонтакте">
+            <svg viewBox="0 0 24 24"><path d="M12.8 17c-5 0-8.3-3.5-8.4-9.2h2.6c.1 4.2 2.1 6 3.7 6.4V7.8h2.5v3.7c1.6-.2 3.2-1.8 3.8-3.7h2.5c-.4 2.4-2.1 4-3.3 4.6 1.2.5 3.1 2 3.8 4.6h-2.7c-.6-1.8-2-3.2-4.1-3.4V17h-.4z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Навигация</h4>
+        <nav class="footer__links" aria-label="Разделы сайта">
+          <a href="index.html">Главная</a>
+          <a href="catalog.html">Каталог недвижимости</a>
+          <a href="about.html">О компании</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+      </div>
+      <div class="footer__col">
+        <h4>Услуги</h4>
+        <nav class="footer__links" aria-label="Услуги агентства">
+          <a href="services.html">Покупка недвижимости</a>
+          <a href="services.html">Продажа недвижимости</a>
+          <a href="services.html">Аренда</a>
+          <a href="services.html">Ипотека</a>
+        </nav>
+      </div>
+      <div class="footer__col">
+        <h4>Контакты</h4>
+        <p class="footer__contact-item"><b><a href="tel:+74951234567">+7 (495) 123-45-67</a></b>Пн–Пт 9:00–20:00, Сб–Вс 10:00–18:00</p>
+        <p class="footer__contact-item"><b><a href="mailto:info@lervixhome.ru">info@lervixhome.ru</a></b></p>
+        <p class="footer__contact-item"><b>Москва, Пресненская наб., 12</b></p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <span>© <span data-year>2026</span> LERVIXHOME. Все права защищены.</span>
+        <span>Демонстрационный проект студента. Специальность 09.02.07</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======= Модальное окно заявки ======= -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__overlay" data-modal-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">&times;</button>
+      <h3 id="modalTitle">Оставить заявку</h3>
+      <p class="modal__subtitle">Заполните форму — и наш менеджер свяжется с вами в течение 15 минут</p>
+      <form class="form" data-validate data-form novalidate>
+        <div class="field">
+          <label for="mName">Ваше имя</label>
+          <input id="mName" name="name" type="text" placeholder="Иван Иванов" data-field="name" autocomplete="name">
+          <span class="field__error"></span>
+        </div>
+        <div class="field">
+          <label for="mPhone">Телефон</label>
+          <input id="mPhone" name="phone" type="tel" placeholder="+7 (999) 123-45-67" data-field="phone" autocomplete="tel">
+          <span class="field__error"></span>
+        </div>
+        <div class="field">
+          <label for="mComment">Комментарий</label>
+          <textarea id="mComment" name="comment" placeholder="Что для вас важно? (необязательно)"></textarea>
+        </div>
+        <input type="hidden" name="topic" data-topic value="">
+        <button class="btn btn--navy" type="submit">Отправить заявку</button>
+        <p class="form__note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+      </form>
+      <div class="form-success modal__success" data-success hidden>
+        <div class="form-success__icon">
+          <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3>Заявка отправлена!</h3>
+        <p>Спасибо! Наш менеджер свяжется с вами в течение 15 минут.</p>
+        <button class="btn btn--beige" type="button" data-modal-close>Хорошо</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
